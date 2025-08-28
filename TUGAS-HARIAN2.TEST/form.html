@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulir Pendaftaran</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 16px}
+    .group{margin-bottom:14px}
+    label{display:block;margin-bottom:6px;font-weight:600}
+    input, select, textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px}
+    .row{display:flex;gap:12px}
+    .row > div{flex:1}
+    .error{color:#b00020;margin:8px 0}
+    button{padding:10px 16px;border:0;background:#0ea5e9;color:#fff;border-radius:10px;cursor:pointer}
+    button:disabled{opacity:.6;cursor:not-allowed}
+  </style>
+</head>
+<body>
+  <h1>Formulir Pendaftaran</h1>
+
+  <!-- Tampilkan pesan error dari querystring jika ada -->
+  <div class="error" id="err"></div>
+
+  <form action="fungsi.php" method="post" novalidate>
+    <div class="row">
+      <div class="group">
+        <label for="nama">Nama Lengkap *</label>
+        <input type="text" id="nama" name="nama" required minlength="3" placeholder="Nama Lengkap">
+      </div>
+      <div class="group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required placeholder="nama@email.com">
+      </div>
+    </div>
+
+    <div class="group">
+      <label for="telp">No. Telepon</label>
+      <input type="tel" id="telp" name="telp" placeholder="08xxxxxxxxxx" pattern="^0[0-9]{9,13}$" />
+      <small>Format: 0 diikuti 9–13 digit angka</small>
+    </div>
+
+    <div class="row">
+      <div class="group">
+        <label for="jk">Jenis Kelamin *</label>
+        <select id="jk" name="jk" required>
+          <option value="">-- Pilih --</option>
+          <option value="Laki-laki">Laki-laki</option>
+          <option value="Perempuan">Perempuan</option>
+        </select>
+      </div>
+      <div class="group">
+        <label>Tertarik pada</label>
+        <label><input type="checkbox" name="minat[]" value="Frontend"> Frontend</label>
+        <label><input type="checkbox" name="minat[]" value="Backend"> Backend</label>
+        <label><input type="checkbox" name="minat[]" value="UI/UX"> UI/UX</label>
+      </div>
+    </div>
+
+    <div class="group">
+      <label for="pesan">Pesan</label>
+      <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis catatan tambahan…"></textarea>
+    </div>
+
+    <!-- Token CSRF sederhana -->
+    <input type="hidden" name="csrf" value="?php echo hash('sha256', 'token-rahasia'); ?>">
+
+    <button type="submit">Kirim</button>
+  </form>
+
+  <script>
+    // Menangkap pesan error via querystring (?err=...)
+    const params = new URLSearchParams(location.search);
+    const err = params.get('err');
+    if (err) document.getElementById('err').textContent = decodeURIComponent(err);
+  </script>
+</body>
+</html>
